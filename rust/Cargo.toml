@@ -1,0 +1,14 @@
+[package]
+name = "fashionably-late"
+version = "0.1.0"
+edition = "2021"
+description = "Probabilistic delivery date estimator (Monte Carlo, partner hierarchy, common shock)"
+
+[[bin]]
+name = "fashionably-late"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
