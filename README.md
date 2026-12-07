@@ -375,3 +375,9 @@ simulation), `main` (command line).
 | **Seed** | Starting value for the random numbers. Same seed, same result, which makes the program repeatable |
 | **Shrinkage** | Trusting results based on little data less, by pulling them toward the average |
 | **Stage** | One step in processing an order, e.g. manufacturing or shipping |
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
