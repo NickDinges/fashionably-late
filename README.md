@@ -184,15 +184,19 @@ the smaller number wins.
 
 ## 5. Trying it out
 
-The program exists in three programming languages: **PHP**, **Go** and **Rust**. All three
-do exactly the same thing and give exactly the same results. Pick whichever is installed
-on your computer. You only need one of them.
+The program exists in five programming languages: **Python**, **PHP**, **C#**, **Go** and
+**Rust**. All five do exactly the same thing and give exactly the same results, down to the
+last digit. Pick whichever is installed on your computer. You only need one of them.
 
-| Language | Install from | Check with |
-|---|---|---|
-| PHP 8.1 or newer | https://www.php.net/downloads | `php -v` |
-| Go | https://go.dev/dl/ | `go version` |
-| Rust | https://rustup.rs | `cargo --version` |
+| Language | Install from | Check with | Build step needed? |
+|---|---|---|---|
+| Python 3.9 or newer | https://www.python.org/downloads | `python3 --version` | no |
+| PHP 8.1 or newer | https://www.php.net/downloads | `php -v` | no |
+| C# (.NET 8 SDK) | https://dotnet.microsoft.com/download | `dotnet --version` | yes |
+| Go | https://go.dev/dl/ | `go version` | yes |
+| Rust | https://rustup.rs | `cargo --version` | yes |
+
+None of them needs any additional libraries.
 
 All commands are typed into a terminal (on Windows: "PowerShell"), inside the project
 folder.
@@ -256,19 +260,42 @@ glossary.
 php php/fashionably-late.php backtest --data orders.csv
 ```
 
-PHP needs about half a minute for this; Go and Rust take a few seconds.
+How long this takes depends on the language: Rust, C# and Go need a few seconds, PHP about
+half a minute, Python just over a minute. A single forecast is quick in every language.
 
-### Example with Go or Rust
+### The same in the other languages
 
-These two have to be **built** (translated into a program file) once:
+Every language understands exactly the same commands and options. Only the beginning of
+the command differs.
+
+**Python** (no build step). Run it from inside the `python` folder, which is why the data
+file is given as `../orders.csv` ("one folder up"). On Windows, type `python` instead of
+`python3`.
 
 ```bash
+cd python
+python3 -m fashionably_late predict --data ../orders.csv --process SLS --partner P017 --load 0.7 --w 14
+cd ..
+```
+
+**C#, Go and Rust** have to be **built** once, which means translated into a program file.
+After that you run the program file directly:
+
+```bash
+# C#
+dotnet build csharp -c Release -o csharp/out
+csharp/out/fashionably-late predict --data orders.csv --process SLS --partner P017 --load 0.7 --w 14
+
+# Go
 cd go && go build -o fashionably-late . && cd ..
 go/fashionably-late predict --data orders.csv --process SLS --partner P017 --load 0.7 --w 14
 
+# Rust
 cd rust && cargo build --release && cd ..
 rust/target/release/fashionably-late predict --data orders.csv --process SLS --partner P017 --load 0.7 --w 14
 ```
+
+On Windows, the program files end in `.exe`, for example `go\fashionably-late.exe`.
 
 ### All options
 
@@ -340,9 +367,25 @@ log D_s = A[s][process] + B[s]·load + U[s][partner] + Γ[s]·z + Σ[s]·ε_s
 | `Σ` | how large that pure chance is |
 
 `z` and `ε` are random numbers drawn from the standard bell curve (mean 0, standard
-deviation 1). The program estimates all other values from the past orders. A short guide to
-the code: `rng` (dice), `stats` (bell-curve helpers and percentiles), `model` (learning and
-simulation), `main` (command line).
+deviation 1). The program estimates all other values from the past orders.
+
+### What's in the folder
+
+Every language version is split into the same four parts:
+
+| Part | What it does | Python | PHP | C# | Go | Rust |
+|---|---|---|---|---|---|---|
+| dice | random numbers | `rng.py` | `src/Rng.php` | `Rng.cs` | `rng.go` | `src/rng.rs` |
+| statistics | bell-curve helpers, percentiles | `stats.py` | `src/Stats.php` | `Stats.cs` | `stats.go` | `src/stats.rs` |
+| model | learning from data and simulating | `model.py` | `src/Model.php` | `Model.cs` | `model.go` | `src/model.rs` |
+| command line | reading options, printing results | `__main__.py` | `fashionably-late.php` | `Program.cs` | `main.go` | `src/main.rs` |
+
+The Python files are in `python/fashionably_late/`; all others are in the folder named after
+the language. `orders.csv` in the main folder holds the sample data.
+
+All five versions use the same, deliberately simple random number generator (Marsaglia's
+xorshift128). That is why they produce identical results: the dice fall the same way in
+every language.
 
 ---
 
@@ -378,6 +421,10 @@ simulation), `main` (command line).
 
 ---
 
-## License
+## Copyright and license
 
-MIT. See [LICENSE](LICENSE).
+Copyright (c) 2026 Nick Dinges.
+
+Released under the MIT License, see [LICENSE](LICENSE). In short: anyone may use, copy,
+change and pass on the program, including commercially, as long as the copyright notice
+stays in it. There is no warranty.

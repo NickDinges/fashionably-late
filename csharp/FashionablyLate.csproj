@@ -1,0 +1,17 @@
+<!-- Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>fashionably-late</AssemblyName>
+    <RootNamespace>FashionablyLate</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Authors>Nick Dinges</Authors>
+    <Copyright>Copyright (c) 2026 Nick Dinges</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+</Project>
