@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 package main
 
 import (
@@ -9,6 +11,7 @@ import (
 )
 
 const usage = `Fashionably Late – delivery date estimator (Go)
+Copyright (c) 2026 Nick Dinges – MIT License
 
   gen       --n 5000 --seed 42 --out orders.csv
   backtest  --data orders.csv [--samples 2000] [--seed 7]

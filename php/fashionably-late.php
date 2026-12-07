@@ -1,4 +1,6 @@
 <?php
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 declare(strict_types=1);
 
 namespace FashionablyLate;
@@ -9,6 +11,7 @@ require __DIR__ . '/src/Model.php';
 
 const USAGE = <<<TXT
 Fashionably Late – delivery date estimator (PHP)
+Copyright (c) 2026 Nick Dinges – MIT License
 
   gen       --n 5000 --seed 42 --out orders.csv
   backtest  --data orders.csv [--samples 2000] [--seed 7]

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 use crate::rng::Rng;
 
 /// erfc after Numerical Recipes (erfcc), relative error < 1.2e-7.

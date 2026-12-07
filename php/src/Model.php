@@ -1,4 +1,6 @@
 <?php
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 declare(strict_types=1);
 
 namespace FashionablyLate;

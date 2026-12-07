@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::io::Write;

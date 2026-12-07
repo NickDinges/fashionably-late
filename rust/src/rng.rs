@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 /// Marsaglia's xorshift128 – 32-bit shifts and XOR only, bit-identical to PHP and Go.
 pub struct Rng {
     x: u32,

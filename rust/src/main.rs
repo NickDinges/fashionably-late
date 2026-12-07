@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Nick Dinges. Licensed under the MIT License, see LICENSE.
+
 mod model;
 mod rng;
 mod stats;
@@ -9,6 +11,7 @@ use rng::Rng;
 use stats::pinball;
 
 const USAGE: &str = "Fashionably Late – delivery date estimator (Rust)
+Copyright (c) 2026 Nick Dinges – MIT License
 
   gen       --n 5000 --seed 42 --out orders.csv
   backtest  --data orders.csv [--samples 2000] [--seed 7]
